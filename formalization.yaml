@@ -1,0 +1,143 @@
+version: "v0.4"
+project:
+  name: "Erdős problem #757: Sidon subsets of (4,5)-sets, 8/15 ≤ c"
+  description: >-
+    Erdős problem #757 asks for the largest c such that every finite set A of reals in which
+    any four elements determine at least five distinct differences (a (4,5)-set) contains a
+    Sidon subset of size at least c|A|. Ma and Tang (2026) proved 9/17 ≤ c ≤ 4/7. This
+    formalization proves 8/15 ≤ c, stated with the definitions of the problem in
+    google-deepmind/formal-conjectures. The main step is a transversal inequality: every
+    linear 3-uniform hypergraph with no copy of F7 satisfies 15·τ ≤ 3n + 4m + 2c, where τ is
+    the transversal number and n, m and c are the numbers of non-isolated vertices, edges and
+    components. It is proved by a minimal-counterexample argument. The three-term
+    progressions of a (4,5)-set form such a hypergraph, and every set S of at least two of its
+    vertices contains at most |S| − 2 progressions (the reduction of Ma and Tang, with these
+    facts reused from an earlier Lean development). This gives a transversal with at most 7n/15
+    points, and its complement is a Sidon set.
+  authors:
+    - "Amin Ouahchi"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Amin Ouahchi"
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B13", "05C65", "05D15"]
+sources:
+  - title: "Sidon subsets of (4,5)-sets: the constant is at least 8/15"
+    authors:
+      - "Amin Ouahchi"
+    id: "https://github.com/aminouahchiao-lab/erdos-757-8-15-Proposed-Improved-Bound"
+    type: "paper"
+    location: "Theorem 1 (15τ ≤ 3n + 4m + 2c) and the deduction of the bound 8/15"
+    relationship: "formalizes"
+    note: >-
+      Preprint of 1 December 2026. Its proof was found by Claude Fable 5.2 and refereed by
+      Claude Opus 5.5 (Anthropic); no human mathematician has checked every step of the paper.
+      This formalization checks the result itself.
+    author_endorsement: "participated"
+  - title: "Largest Sidon subsets in weak Sidon sets"
+    authors:
+      - "Jie Ma"
+      - "Quanyu Tang"
+    id: "arXiv:2602.23282"
+    type: "paper"
+    relationship: "adapts"
+    note: >-
+      Ma and Tang prove 9/17 ≤ c ≤ 4/7 through transversals of the progression hypergraph.
+      Their reduction is used; the transversal inequality is replaced by Theorem 1 above.
+    author_endorsement: "not-contacted"
+  - title: "Affine planes and transversals in 3-uniform linear hypergraphs"
+    authors:
+      - "Michael A. Henning"
+      - "Anders Yeo"
+    id: "Graphs and Combinatorics 37 (2021), 867–890"
+    type: "paper"
+    relationship: "background"
+    note: "The bound 17τ ≤ 5n + 3m used by Ma and Tang; Theorem 1 is a different inequality with its own proof."
+    author_endorsement: "n/a"
+  - title: "Linear sets with five distinct differences among any four elements"
+    authors:
+      - "András Gyárfás"
+      - "Jenő Lehel"
+    id: "J. Combin. Theory Ser. B 64 (1995), 108–118"
+    type: "paper"
+    relationship: "background"
+    note: "Origin of the problem and of the F7 lemma used in the reduction."
+    author_endorsement: "n/a"
+  - title: "Erdős problem #757 (formal statement)"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/ErdosProblems/757.lean"
+    type: "other"
+    relationship: "background"
+    note: "IsSidon and IsAdmissible in the Challenge are copied verbatim from this file and FormalConjecturesForMathlib/Combinatorics/Basic.lean (Apache-2.0)."
+    license: "Apache-2.0"
+    author_endorsement: "n/a"
+  - title: "Erdős problem #757"
+    id: "https://www.erdosproblems.com/757"
+    type: "web discussion"
+    relationship: "background"
+    author_endorsement: "n/a"
+related_formalizations:
+  - id: "https://github.com/kyleglsn22-spec/Erdos757-palomar/tree/0e256b516bda5c2f4c2b18f5b81cbc39dfc8e7c8"
+    relationship: "builds-on"
+    note: >-
+      Palomar entry PALOMAR-2026-11-30-000017 (Christopher Gilson). The Lean proofs that the
+      progression hypergraph of a (4,5)-set is linear, F7-free and sparse, and that
+      progression-free subsets are Sidon, are copied from its files OPL/Erdos757/LowerBound.lean,
+      EightN.lean and ConjectureA.lean (Apache-2.0); the hypergraph definitions follow
+      open-problems-lab Lab/HenningYeo/Basic.lean. The proof of 15τ ≤ 3n + 4m + 2c does not use it.
+status:
+  scope: >-
+    Complete proof of the stated lower bound 8/15 ≤ sSup {c | IsAdmissible c}. No upper bound is
+    claimed. The Lean development also proves the hypergraph inequality 15τ ≤ 3n + 4m + 2c
+    (E757.main_ineq) for every linear 3-uniform F7-free hypergraph on an infinite vertex type.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude (claude.ai), with a code-execution workspace"
+      tool_setup: >-
+        Wrote the Lean blueprint (statements of all lemmas), drafted and repaired proofs,
+        assembled the development and ported it to Lean 4.37 and the module system. It did not
+        run Lean itself; every version was compiled with Lean as described below.
+      prompting_notes: "Amin Ouahchi set the goal (a complete Lean proof of the paper's bound, with no sorry) and ran all checks."
+    - method: "agent"
+      models: ["GPT-6 Luna", "Sol"]
+      framework: "Langdock, with the AXLE Lean checker (Lean 4.33.1)"
+      tool_setup: "Proved blocks of lemmas against stubbed statements, checking each block with Lean."
+      prompting_notes: "Prompts and stubbed files were prepared by Claude Opus 5.5."
+  spend_usd: "subscription-based"
+  notes: >-
+    Amin Ouahchi is not a professional mathematician and did not write the Lean code; the Lean proofs were
+    produced by AI systems under his direction, and he ran the Lean checks (live.lean-lang.org and
+    AXLE). Responsibility for the submission is his.
+fidelity:
+  divergences: >-
+    None for the statement: the Challenge uses the formal-conjectures definitions verbatim. The
+    supremum is taken over all real c, so the statement is meaningful together with an upper
+    bound; the proof shows that every admissible c is at most 1 (the one-point set), so the set
+    is bounded above.
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (AI): statement check against formal-conjectures and assembly checks"
+  notes: >-
+    No human expert has reviewed the proof. The informal proof was refereed by AI. The Lean
+    development compiles with no sorry and only the axioms propext, Classical.choice and
+    Quot.sound.
+alignment:
+  namespace: "Erdos757EightFifteenths"
+  statements:
+    - source: "Main corollary of the paper: every (4,5)-set A has a Sidon subset with at least 8|A|/15 elements"
+      lean: "Erdos757EightFifteenths.eight_fifteenths_le_sSup"
+      module: "Solution"
+      status: "proved"
+      note: "Stated as a lower bound for the supremum of admissible constants, as in formal-conjectures."
+acknowledgements: >-
+  Mathlib; google-deepmind/formal-conjectures for the problem statement; Christopher Gilson's
+  open-problems-lab and Erdos757-palomar for the progression-hypergraph lemmas and hypergraph
+  definitions.
